@@ -82,3 +82,4 @@ consoleBadge('Author', 'TransparentLC', '#f84');
 consoleBadge('Commit', `${__COMMIT_HASH__} ${__COMMIT_TIME__}`, '#f48');
 consoleBadge('Build With', `${__VUE_VERSION__} + ${__VITE_VERSION__}`, '#4b8');
 consoleBadge('Build With', __VUETIFY_VERSION__, '#16b');
+consoleBadge('Source', 'https://github.com/TransparentLC/dufs-material-assets', '#000');

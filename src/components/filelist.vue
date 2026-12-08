@@ -176,7 +176,7 @@
                         variant="text"
                         icon="$mdiRefresh"
                         density="comfortable"
-                        @click="updateFilelist().then(() => $toast.success(t('toastRefreshSuccess')))"
+                        @click="updateFilelist(true).then(() => $toast.success(t('toastRefreshSuccess')))"
                     ></v-btn>
                     <div class="mx-1"></div>
                 </template>
@@ -1373,7 +1373,7 @@ const updateFilelist = async (force = false) => {
             sp.append('q', search.value);
         }
         const src = `${currentPath.value}?${sp}`;
-        if (!search.value && lru.has(src)) {
+        if (!force && !search.value && lru.has(src)) {
             if (!__IS_PROD__) console.log(`Load filelist from cache: ${src}`);
             items = lru.get(src);
         } else {
@@ -1535,6 +1535,7 @@ const updateEditContent = async () => {
 // FIXME: 在Firefox上，弹出登录对话框后点击取消或什么都不填就确认多次，之后不会再弹出登录对话框，除非重启浏览器或Ctrl+F5
 const login = async () => {
     await dufsfetch(`${currentPath.value}?${new URLSearchParams([['login', '']])}`, { method: 'CHECKAUTH' });
+    lru.clear();
     await updateFilelist();
 };
 
@@ -1547,6 +1548,7 @@ const logout = async () => {
         xhr.open('LOGOUT', `${currentPath.value}`, true, filelist.value.user);
         xhr.send();
     });
+    lru.clear();
     await updateFilelist();
 };
 
@@ -1561,7 +1563,7 @@ const saveEditContent = async () => {
         },
     ).then(r => r.text());
     $toast.success(t('toastSaveEdit', [editItem.value.name]));
-    await updateFilelist();
+    await updateFilelist(true);
 };
 
 onMounted(updateFilelist);
@@ -1577,7 +1579,7 @@ watch(readmeItem, updateReadme);
 const deleteFile = async e => {
     if (!(await $dialog.promises.confirm(t('dialogDeleteConfirm', [e.name]), t(e.is_dir ? 'actionDeleteFolder' : 'actionDeleteFile')))) return;
     await dufsfetch(e.fullpath, { method: 'DELETE' });
-    await updateFilelist();
+    await updateFilelist(true);
 };
 
 /**
@@ -1607,7 +1609,7 @@ const moveFile = async e => {
         }
     );
     $toast.success(t(e.is_dir ? 'toastMoveFolder' : 'toastMoveFile'));
-    await updateFilelist();
+    await updateFilelist(true);
 };
 
 /**
@@ -1726,7 +1728,7 @@ const uploadFilesClick = async () => {
             return new Uploader(
                 cp + encodeURIComponent(file.name),
                 file,
-                () => currentPath.value === cp && updateFilelist(),
+                () => currentPath.value === cp && updateFilelist(true),
             );
         })
         .forEach(e => {
@@ -1779,7 +1781,7 @@ document.body.addEventListener('drop', async e => {
                 cp + encodeURIComponent(path).replaceAll('%2F', '/'),
                 file,
                 () => {
-                    if (currentPath.value === cp) updateFilelist();
+                    if (currentPath.value === cp) updateFilelist(true);
                     $toast.success(t('toastUploadSuccess', [file.name]));
                 },
                 err => $toast.error(t(err ? 'toastUploadErrorWithReason' : 'toastUploadError', [file.name, err?.message ?? err])),
@@ -1819,7 +1821,7 @@ const createFolder = async () => {
     }
     await dufsfetch(url, { method: 'MKCOL' });
     $toast.success(t('toastCreateFolder', [path]));
-    await updateFilelist();
+    await updateFilelist(true);
 };
 
 const createFile = async () => {
@@ -1840,7 +1842,7 @@ const createFile = async () => {
     }
     await dufsfetch(url, { method: 'PUT' });
     $toast.success(t('toastCreateFile', [path]));
-    await updateFilelist();
+    await updateFilelist(true);
 };
 
 const previewAudioPaused = ref(true);

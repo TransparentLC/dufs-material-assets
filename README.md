@@ -200,6 +200,12 @@ window.__DUFS_MATERIAL_CONFIG__ = {
         // 预览窗口
         preview: { blur: 5, alpha: .8 },
     },
+    // 文件列表的 LRU 缓存数量和时间（单位 ms）
+    // 搜索请求不会被缓存
+    cache: {
+        size: 128,
+        age: 1800000,
+    },
     // 分页大小
     limit: 100,
     // 是否允许使用第三方服务查看文件（Microsoft Office Online、draw.io、Photopea）

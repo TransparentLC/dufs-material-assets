@@ -1180,6 +1180,7 @@ import isLocalAddress from 'is-local-address';
 import { marked } from 'marked';
 import prism from 'prismjs';
 import { useI18n } from 'petite-vue-i18n';
+import QuickLRU from 'quick-lru';
 import subsrt from 'subsrt';
 import * as jsmediatags from '../mami-chan/index.js';
 import Uploader from '../uploader.js';
@@ -1269,6 +1270,12 @@ const codeHighlightMaxLineLength = window.__DUFS_MATERIAL_CONFIG__?.codeHighligh
 const open = url => window.open(url);
 const urlCanParse = URL.canParse;
 
+/** @type {QuickLRU<string, DufsData>} */
+const lru = new QuickLRU({
+    maxSize: window.__DUFS_MATERIAL_CONFIG__?.cache?.size ?? 128,
+    maxAge: window.__DUFS_MATERIAL_CONFIG__?.cache?.age ?? 1800000,
+});
+
 const glassmorphism = Object.fromEntries(['filelist', 'readme', 'preview'].map(k => {
     const e = window.__DUFS_MATERIAL_CONFIG__?.glassmorphism?.[k];
     return [k, e ? {
@@ -1339,7 +1346,10 @@ const additionalPathItem = e => {
     e.filename = e.name.split('/').pop();
 };
 
-const updateFilelist = async () => {
+/**
+ * @param {Boolean} force
+ */
+const updateFilelist = async (force = false) => {
     // 不允许路径不以/结尾
     if (!route.path.endsWith('/')) {
         return await router.replace(route.path + '/');
@@ -1352,6 +1362,8 @@ const updateFilelist = async () => {
     let items;
     if (window.__INITIAL_DATA__) {
         items = window.__INITIAL_DATA__;
+        items.paths.forEach(additionalPathItem);
+        lru.set(new URLSearchParams([['json', '']]).toString(), items);
         delete window.__INITIAL_DATA__;
     } else {
         const sp = new URLSearchParams([
@@ -1361,22 +1373,29 @@ const updateFilelist = async () => {
             sp.append('q', search.value);
         }
         // Don't show skeleton if loading time is less than 150ms
-        const st = setTimeout(() => filelistSkeleton.value = true, 150);
-        // console.time('Load filelist');
-        items = await dufsfetch(`${currentPath.value}?${sp}`).then(r => {
-            // 使用 render-try-index 时，带有 index.html 的目录不会返回 JSON 而是直接返回 HTML 文件的内容
-            if (!r.headers.get('Content-Type').startsWith('application/json')) {
-                location.href = currentPath.value;
-                return;
-            }
-            return r.json();
-        });
-        if (!items) return;
-        // console.timeEnd('Load filelist');
-        filelistSkeleton.value = false;
-        clearTimeout(st);
+        const src = `${currentPath.value}?${sp}`
+        if (!search.value && lru.has(src)) {
+            if (!__IS_PROD__) console.log(`Load filelist from cache: ${src}`);
+            items = lru.get(src);
+        } else {
+            const st = setTimeout(() => filelistSkeleton.value = true, 150);
+            if (!__IS_PROD__) console.time(`Load filelist: ${src}`);
+            items = await dufsfetch(src).then(r => {
+                // 使用 render-try-index 时，带有 index.html 的目录不会返回 JSON 而是直接返回 HTML 文件的内容
+                if (!r.headers.get('Content-Type').startsWith('application/json')) {
+                    location.href = currentPath.value;
+                    return;
+                }
+                return r.json();
+            });
+            if (!items) return;
+            if (!__IS_PROD__) console.timeEnd(`Load filelist: ${src}`);
+            filelistSkeleton.value = false;
+            clearTimeout(st);
+            items.paths.forEach(additionalPathItem);
+            if (!search.value) lru.set(src, items);
+        }
     }
-    items.paths.forEach(additionalPathItem);
     filelist.value = items;
 };
 const updateFilelistResetPage = () => updateFilelist().then(() => filelistPage.value = 1);

@@ -1363,7 +1363,7 @@ const updateFilelist = async (force = false) => {
     if (window.__INITIAL_DATA__) {
         items = window.__INITIAL_DATA__;
         items.paths.forEach(additionalPathItem);
-        lru.set(new URLSearchParams([['json', '']]).toString(), items);
+        lru.set(`${currentPath.value}?${new URLSearchParams([['json', '']])}`, items);
         delete window.__INITIAL_DATA__;
     } else {
         const sp = new URLSearchParams([
@@ -1372,12 +1372,12 @@ const updateFilelist = async (force = false) => {
         if (search.value) {
             sp.append('q', search.value);
         }
-        // Don't show skeleton if loading time is less than 150ms
-        const src = `${currentPath.value}?${sp}`
+        const src = `${currentPath.value}?${sp}`;
         if (!search.value && lru.has(src)) {
             if (!__IS_PROD__) console.log(`Load filelist from cache: ${src}`);
             items = lru.get(src);
         } else {
+            // Don't show skeleton if loading time is less than 150ms
             const st = setTimeout(() => filelistSkeleton.value = true, 150);
             if (!__IS_PROD__) console.time(`Load filelist: ${src}`);
             items = await dufsfetch(src).then(r => {

@@ -603,6 +603,7 @@
                                         v-if="
                                             filelist.allow_upload
                                             && filelist.allow_delete
+                                            && !p.is_dir
                                             && p.size < 1048576
                                             && (
                                                 previewableTextFilenames.has(p.filename.toLowerCase())
@@ -610,19 +611,38 @@
                                                 || codeLanguageTable[p.ext]
                                             )
                                         "
-                                        :title="t('actionEditFile')"
+                                        :disabled="!(p.allow_upload && p.allow_delete)"
+                                        :title="t((p.allow_upload && p.allow_delete) ? 'actionEditFile' : 'actionEditFileReadonly')"
                                         prepend-icon="$mdiFileDocumentEdit"
                                         @click="editDialog = true; editItem = p; editContent = ''; updateEditContent()"
                                     ></v-list-item>
                                     <v-list-item
                                         v-if="filelist.allow_delete"
-                                        :title="t('actionMove')"
+                                        :disabled="!(p.allow_upload && p.allow_delete)"
+                                        :title="t(
+                                            (p.allow_upload && p.allow_delete)
+                                                ? 'actionMove'
+                                                : (
+                                                    p.readonly_descendant
+                                                        ? 'actionReadonlyDescendant'
+                                                        : (p.is_dir ? 'actionMoveFolderReadonly' : 'actionMoveFileReadonly')
+                                                )
+                                        )"
                                         prepend-icon="$mdiFileMove"
                                         @click="moveFile(p)"
                                     ></v-list-item>
                                     <v-list-item
                                         v-if="filelist.allow_delete"
-                                        :title="t(p.is_dir ? 'actionDeleteFolder' : 'actionDeleteFile')"
+                                        :disabled="!p.allow_delete"
+                                        :title="t(
+                                            p.allow_delete
+                                                ? (p.is_dir ? 'actionDeleteFolder' : 'actionDeleteFile')
+                                                : (
+                                                    p.readonly_descendant
+                                                        ? 'actionReadonlyDescendant'
+                                                        : (p.is_dir ? 'actionDeleteFolderReadonly' : 'actionDeleteFileReadonly')
+                                                )
+                                        )"
                                         prepend-icon="$mdiDeleteForever"
                                         @click="deleteFile(p)"
                                     ></v-list-item>
@@ -1237,12 +1257,15 @@ const dufsfetch = (input, init = {}) => fetch(input, init)
  *      name: String,
  *      mtime: Number,
  *      size: Number,
+ *      etag: String | null,
+ *      allow_upload: Boolean,
+ *      allow_delete: Boolean,
+ *      readonly_descendant: Boolean,
  *      is_dir: Boolean,
  *      is_symlink: Boolean,
  *      ext: String,
  *      fullpath: String,
  *      filename: String,
- *      menu
  * }} PathItem
  * @typedef {{
  *      allow_archive: Boolean,

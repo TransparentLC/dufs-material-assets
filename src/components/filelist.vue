@@ -1237,19 +1237,21 @@ const { t } = useI18n();
  * @param {RequestInit | undefined} init
  * @returns {Promise<Response>}
  */
-const dufsfetch = (input, init = {}) => fetch(input, init)
-    .then(r => {
+const dufsfetch = async (input, init = {}) => {
+    try {
+        const r = await fetch(input, init);
         if (r.status >= 400) {
-            const e = new Error(r.statusText);
+            const body = await r.text();
+            const e = new Error((r.headers.has('X-Dufs-Error-Code') && body) ? body : r.statusText);
             e.status = r.status;
             throw e;
         }
         return r;
-    })
-    .catch(e => {
+    } catch (e) {
         $toast.error(e.toString());
         throw e;
-    });
+    }
+};
 
 /**
  * @typedef {{

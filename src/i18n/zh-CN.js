@@ -83,4 +83,8 @@ export default {
     // {{ aria2Help1Prefix }} rpc-allow-origin-all {{ aria2Help1Suffix }}
     aria2Help1Prefix: '使用本功能需要允许 CORS 跨域，例如在 aria2 设定中启用 ',
     aria2Help1Suffix: '。',
+    searchTruncated: '由于{0}，搜索结果已被截断',
+    searchTruncatedMaxResults: '达到搜索结果上限',
+    searchTruncatedMaxEntries: '达到目录遍历上限',
+    searchTruncatedTimeout: '超时',
 };

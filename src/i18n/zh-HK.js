@@ -69,4 +69,8 @@ export default {
     aria2Help0Suffix: ' 是一個跨平台的輕量級下載工具，部署後可以通過 RPC 接口遠程添加下載任務。',
     aria2Help1Prefix: '使用本功能需要允許 CORS 跨域，例如在 aria2 設定中啟用 ',
     aria2Help1Suffix: '。',
+    searchTruncated: '由於{0}，搜索結果已被截斷',
+    searchTruncatedMaxResults: '達到搜索結果上限',
+    searchTruncatedMaxEntries: '達到目錄遍歷上限',
+    searchTruncatedTimeout: '超時',
 };

@@ -654,10 +654,21 @@
             </v-table>
             <div
                 v-if="!filelistPathsSorted.length"
-                class="d-flex flex-column justify-center align-center px-4 py-16 text-disabled"
+                class="d-flex flex-column justify-center align-center px-4 py-16 text-disabled text-center"
             >
                 <v-icon icon="$mdiPackageVariant" size="72"></v-icon>
                 <span class="mt-4">{{ t('toastEmpty') }}</span>
+            </div>
+            <div
+                v-else-if="filelist.search_truncated"
+                class="d-flex flex-column justify-center align-center px-4 py-4 text-disabled text-center"
+                style="border-top:thin solid rgba(var(--v-border-color),var(--v-border-opacity))"
+            >
+                <em>{{ t('searchTruncated', [t({
+                    max_results: 'searchTruncatedMaxResults',
+                    max_entries: 'searchTruncatedMaxEntries',
+                    timeout: 'searchTruncatedTimeout',
+                }[filelist.search_truncated_reason])]) }}</em>
             </div>
         </v-skeleton-loader>
     </v-card>
@@ -1279,6 +1290,8 @@ const dufsfetch = async (input, init = {}) => {
  *      href: String,
  *      kind: "Index" | "Edit",
  *      paths: PathItem[],
+ *      search_truncated: Boolean | undefined,
+ *      search_truncated_reason: 'max_results' | 'max_entries' | 'timeout' | undefined,
  *      uri_prefix: String,
  *      user: String | null,
  * }} DufsData

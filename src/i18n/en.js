@@ -83,4 +83,8 @@ export default {
     // {{ aria2Help1Prefix }} rpc-allow-origin-all {{ aria2Help1Suffix }}
     aria2Help1Prefix: 'You must enable CORS on the RPC endpoint to use this feature, such as by enabling ',
     aria2Help1Suffix: ' in aria2\'s config.',
+    searchTruncated: 'Search results may be incomplete because {0}.',
+    searchTruncatedMaxResults: 'the result limit was reached',
+    searchTruncatedMaxEntries: 'the directory traversal limit was reached',
+    searchTruncatedTimeout: 'the search timed out',
 };

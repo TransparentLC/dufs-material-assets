@@ -12,4 +12,6 @@ export default {
     aria2Token: 'aria2 RPC 金鑰',
     aria2Filename: '自訂檔案名',
     aria2Help0Suffix: ' 是一個跨平台的輕量級下載工具，部署後可以通過 RPC 介面遠程添加下載任務。',
+    searchTruncated: '由於{0}，搜尋結果已被截斷',
+    searchTruncatedMaxResults: '達到搜尋結果上限',
 };

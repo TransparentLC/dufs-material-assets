@@ -215,12 +215,19 @@ export const codeLanguageTable = {
 export const previewableImageExts = new Set(['bmp', 'jpg', 'jpeg', 'gif', 'png', 'webp', 'avif', 'jxl', 'svg']);
 export const previewableVideoExts = new Set(['mp4', 'm4v', 'mkv', 'webm', 'ogv']);
 export const previewableAudioExts = new Set(['mp3', 'm4a', 'ogg', 'weba', 'oga', 'flac', 'opus']);
-export const previewableTextExts = new Set(['txt', 'log', 'conf', 'ini', 'md', 'gitignore', 'vtt', 'srt', 'ass']);
+export const previewableTextExts = new Set([
+    'txt', 'log', 'conf', 'ini', 'md', 'gitignore',
+    'vtt', 'srt', 'ass',
+]);
 export const previewableFontExts = new Set(['ttf', 'ttc', 'otf', 'otc', 'woff', 'woff2']);
 export const previewableOfficeExts = new Set(['doc', 'docx', 'docm', 'dotm', 'dotx', 'xlsx', 'xlsb', 'xls', 'xlsm', 'pptx', 'ppsx', 'ppt', 'pps', 'pptm', 'potm', 'ppam', 'potx', 'ppsm']);
 export const previewableDrawioExts = new Set(['drawio', 'vsdx', 'vdx', 'gliffy', 'lucid']);
 export const previewablePhotopeaExts = new Set(['psd', 'ai', 'xd', 'fig', 'sketch', 'indd', 'ico', 'dds', 'tga', 'tiff', 'heif', 'heic']);
-export const previewableTextFilenames = new Set(['readme', 'license']);
+export const previewableTextFilenames = new Set([
+    'readme',
+    'license',
+    'md5sums', 'sha1sums', 'sha224sums', 'sha256sums', 'sha384nums', 'sha512sums', 'b2sums',
+]);
 export const readmeFilenames = new Set(['readme', 'readme.txt', 'readme.md']);
 
 /**

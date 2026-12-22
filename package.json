@@ -13,21 +13,21 @@
   "dependencies": {
     "@mdi/js": "^7.4.47",
     "is-local-address": "^2.4.5",
-    "marked": "^18.4.1",
+    "marked": "^18.4.2",
     "marked-highlight": "^2.2.4",
-    "petite-vue-i18n": "^11.5.0",
+    "petite-vue-i18n": "^11.5.2",
     "prismjs": "^1.30.0",
     "quick-lru": "^8.0.0",
     "subsrt": "^1.1.1",
-    "vue": "^3.5.47",
-    "vue-router": "^5.7.1",
-    "vuetify": "^4.4.0"
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
+    "vuetify": "^4.4.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "lightningcss": "^1.33.0",
     "rollup-plugin-visualizer": "^7.3.0",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vite-plugin-html": "^3.2.2",
     "vite-plugin-vuetify": "^2.1.3"
   }

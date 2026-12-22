@@ -36,7 +36,7 @@ import 'prismjs/plugins/line-numbers/prism-line-numbers.css';
 
 import router from './router.js';
 import vuetify from './vuetify.js';
-import i18n from './i18n.js';
+import i18n from './i18n/index.js';
 import app from './app.vue';
 import renderer from './marked-renderer.js';
 import dialog from './plugins/dialog.js';

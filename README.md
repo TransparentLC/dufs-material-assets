@@ -70,7 +70,7 @@
     * 适用于目录内有上千个文件的情况
     * 默认不启用，可以通过[“自定义界面”](#自定义界面)启用
 * 多语言支持✨
-    * 已支持的语言或添加翻译请参见 [`src/i18n.js`](https://github.com/TransparentLC/dufs-material-assets/blob/master/src/i18n.js)
+    * 已支持的语言或添加翻译请参见 [`src/i18n`](https://github.com/TransparentLC/dufs-material-assets/blob/master/src/i18n) 目录
 
 ## 使用方法
 

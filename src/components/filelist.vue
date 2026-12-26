@@ -479,7 +479,7 @@
                                         variant="plain"
                                         icon="$mdiFolderDownload"
                                         density="comfortable"
-                                        :href="currentPath + encodeURIComponent(p.name) + '/?zip'"
+                                        :href="currentPath + encodeURIComponent(p.name).replaceAll('%2F', '/') + '/?zip'"
                                         :download="p.filename + '.zip'"
                                     ></v-btn>
                                 </template>
@@ -494,7 +494,7 @@
                                         variant="plain"
                                         icon="$mdiDownload"
                                         density="comfortable"
-                                        :href="currentPath + encodeURIComponent(p.name)"
+                                        :href="currentPath + encodeURIComponent(p.name).replaceAll('%2F', '/')"
                                         :download="p.filename"
                                     ></v-btn>
                                 </template>
@@ -514,14 +514,14 @@
                                         v-if="!p.is_dir"
                                         :title="t('actionDownloadFile')"
                                         prepend-icon="$mdiDownload"
-                                        :href="currentPath + encodeURIComponent(p.name)"
+                                        :href="currentPath + encodeURIComponent(p.name).replaceAll('%2F', '/')"
                                         :download="p.filename"
                                     ></v-list-item>
                                     <v-list-item
                                         v-if="p.is_dir && filelist.allow_archive"
                                         :title="t('actionDownloadArchive')"
                                         prepend-icon="$mdiFolderDownload"
-                                        :href="currentPath + encodeURIComponent(p.name) + '/?zip'"
+                                        :href="currentPath + encodeURIComponent(p.name).replaceAll('%2F', '/') + '/?zip'"
                                         :download="p.filename + '.zip'"
                                     ></v-list-item>
                                     <v-list-item
@@ -1381,7 +1381,7 @@ const additionalPathItem = e => {
     e.is_dir = e.path_type === 'Dir' || e.path_type === 'SymlinkDir';
     e.is_symlink = e.path_type === 'SymlinkDir' || e.path_type === 'SymlinkFile';
     e.ext = getExt(e.name).toLowerCase();
-    e.fullpath = currentPath.value + encodeURIComponent(e.name);
+    e.fullpath = currentPath.value + encodeURIComponent(e.name).replaceAll('%2F', '/');
     e.filename = e.name.split('/').pop();
 };
 
@@ -1765,7 +1765,7 @@ const uploadFilesClick = async () => {
         .map(file => {
             const cp = currentPath.value;
             return new Uploader(
-                cp + encodeURIComponent(file.name),
+                cp + encodeURIComponent(file.name).replaceAll('%2F', '/'),
                 file,
                 () => currentPath.value === cp && updateFilelist(true),
             );

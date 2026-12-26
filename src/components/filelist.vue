@@ -713,6 +713,7 @@
         v-model="filelistPage"
         :length="filelistPageCount"
         @dblclick="filelistDoubleClick"
+        style="position:sticky;bottom:32px"
     ></v-pagination>
 
     <v-dialog

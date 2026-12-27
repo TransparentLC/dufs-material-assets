@@ -793,12 +793,15 @@
                 style="max-height:calc(100vh - 48px - 52px - 16px)"
             >
                 <video
+                    ref="previewVideo"
                     :src="previewItem.fullpath"
                     controls
                     autoplay
                     preload="metadata"
                     class="d-block mx-auto rounded"
-                    style="max-width:100%;max-height:calc(100vh - 48px - 52px - 48px)"
+                    style="max-width:100%"
+                    :style="{ maxHeight: `calc(100vh - 48px - 52px - 48px${configureVideoPlaybackRate ? ' - 56px' : ''})` }"
+                    @ratechange="previewVideoPlaybackRate = previewVideo.playbackRate"
                 >
                     <track
                         v-for="e, i in previewVideoSubtitles"
@@ -809,6 +812,40 @@
                         :default="i === 0"
                     >
                 </video>
+                <v-slider
+                    v-if="configureVideoPlaybackRate"
+                    color="primary"
+                    thumb-label
+                    :step=".1"
+                    :min=".1"
+                    :max="2"
+                    :model-value="previewVideoPlaybackRate"
+                    @update:modelValue="e => previewVideo.playbackRate = e"
+                    :ticks="Object.fromEntries((display.xs.value ? [.5, 1, 2] : [.2, .5, 1, 1.5, 2]).map(e => [e, `${e}×`]))"
+                    show-ticks="always"
+                    class="mt-4"
+                    hide-details
+                >
+                    <template v-slot:thumb-label="{ modelValue }">
+                        <span class="text-white">{{ modelValue }}×</span>
+                    </template>
+                    <template v-slot:prepend>{{ t('videoPreviewPlaybackRate') }}</template>
+                    <template v-slot:append>
+                        <v-text-field
+                            :model-value="previewVideoPlaybackRate"
+                            @update:modelValue="e => previewVideo.playbackRate = e"
+                            density="compact"
+                            color="primary"
+                            type="number"
+                            variant="outlined"
+                            hide-details
+                            :min=".1"
+                            :max="4"
+                            suffix="×"
+                            width="5em"
+                        ></v-text-field>
+                    </template>
+                </v-slider>
             </v-card-text>
             <v-card-text
                 v-else-if="previewMode === 'audio'"
@@ -1305,6 +1342,7 @@ const display = useDisplay();
 const isLocal = isLocalAddress(location.hostname);
 const externalViewer = window.__DUFS_MATERIAL_CONFIG__?.externalViewer;
 const preferPreview = window.__DUFS_MATERIAL_CONFIG__?.preferPreview;
+const configureVideoPlaybackRate = window.__DUFS_MATERIAL_CONFIG__?.configureVideoPlaybackRate;
 const codeHighlightMaxLines = window.__DUFS_MATERIAL_CONFIG__?.codeHighlightMaxLines;
 const codeHighlightMaxLineLength = window.__DUFS_MATERIAL_CONFIG__?.codeHighlightMaxLineLength;
 const open = url => window.open(url);
@@ -1944,6 +1982,9 @@ watch(previewDialog, () => {
     }
 });
 
+/** @type {import('vue').Ref<HTMLVideoElement>} */
+const previewVideo = ref(null);
+const previewVideoPlaybackRate = ref(1);
 /** @type {import('vue').Ref<{ fullpath: string, label: string, format: string }[]>} */
 const previewVideoSubtitles = ref([]);
 

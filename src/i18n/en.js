@@ -72,6 +72,7 @@ export default {
     fontPreviewTextPlaceholder: 'Type something to preview',
     fontPreviewSize: 'Font size',
     fontPreviewWeight: 'Font weight',
+    videoPreviewPlaybackRate: 'Speed',
     aria2Endpoint: 'aria2 RPC endpoint',
     aria2Token: 'aria2 RPC token',
     aria2Dir: 'Download dir (leave blank for default)',

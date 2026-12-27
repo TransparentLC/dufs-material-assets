@@ -60,6 +60,7 @@ export default {
     fontPreviewTextPlaceholder: '輸入文字進行預覽',
     fontPreviewSize: '字號',
     fontPreviewWeight: '字重',
+    videoPreviewPlaybackRate: '播放速度',
     aria2Endpoint: 'aria2 RPC 地址',
     aria2Token: 'aria2 RPC 密鑰',
     aria2Dir: '下載路徑（留空則使用默認路徑）',

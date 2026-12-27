@@ -72,6 +72,7 @@ export default {
     fontPreviewTextPlaceholder: '输入文字进行预览',
     fontPreviewSize: '字号',
     fontPreviewWeight: '字重',
+    videoPreviewPlaybackRate: '播放速度',
     aria2Endpoint: 'aria2 RPC 地址',
     aria2Token: 'aria2 RPC 密钥',
     aria2Dir: '下载路径（留空则使用默认路径）',

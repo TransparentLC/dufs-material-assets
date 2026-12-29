@@ -62,7 +62,7 @@
 * 音乐播放器✨
     * 使用 `<audio>` 标签实现，支持的封装和编码可以参见 [Can I Use...](https://caniuse.com/?search=audio%20format)
     * 同一目录下音频文件顺序/随机/循环播放
-    * 解析并展示标题、艺术家、专辑名称、封面图等元数据（使用 [jsmediatags](https://www.npmjs.com/package/jsmediatags) 实现）
+    * 解析并展示标题、艺术家、专辑名称、封面图等元数据（使用 [music-metadata](https://www.npmjs.com/package/music-metadata) 实现）
 * 字体查看器✨
 * 自定义页面标题和主题色✨
 * 自定义页脚✨

@@ -50,6 +50,10 @@ export default defineConfig({
     css: {
         transformer: 'lightningcss',
     },
+    experimental: {
+        // 资源的实际路径前缀由 dufs 决定，动态加载的文件需要使用相对路径
+        renderBuiltUrl: (_, { hostType }) => hostType === 'js' ? { relative: true } : undefined,
+    },
     build: {
         chunkSizeWarningLimit: Infinity,
         minify: 'oxc',
@@ -63,6 +67,8 @@ export default defineConfig({
             ],
             ...(process.env.DUFS_EMBED_FILENAME ? {
                 output: {
+                    // 嵌入 dufs 时只会复制 index.js，因此不能拆分出其他文件
+                    codeSplitting: false,
                     entryFileNames: 'index.js',
                     assetFileNames: '[name][extname]',
                 },

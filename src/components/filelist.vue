@@ -1252,7 +1252,6 @@ import prism from 'prismjs';
 import { useI18n } from 'petite-vue-i18n';
 import QuickLRU from 'quick-lru';
 import subsrt from 'subsrt';
-import * as jsmediatags from '../mami-chan/index.js';
 import Uploader from '../uploader.js';
 import NotDefFont from '../assets/AND-Regular.woff2?inline';
 import {
@@ -2076,32 +2075,15 @@ const navigateMedia = (step) => {
  */
 const updateAudioTags = async e => {
     try {
-        /**
-         * @type {{
-         *      title: String,
-         *      artist: String,
-         *      album: String,
-         *      picture: {
-         *          format: String,
-         *          data: Number[],
-         *      },
-         * }}
-         */
-        const tags = await new Promise(
-            (resolve, reject) => (new jsmediatags.Reader(`${location.protocol}//${location.host}${e.fullpath}`))
-                .setTagsToRead(['title', 'artist', 'album', 'picture'])
-                .read({
-                    onSuccess: e => resolve(e.tags),
-                    onError: reject,
-                })
-        );
+        const { readAudioTags } = await import('../audio-tags.js');
+        const tags = await readAudioTags(e.fullpath);
         previewAudioTitle.value = tags.title;
         previewAudioArtist.value = tags.artist;
         previewAudioAlbum.value = tags.album;
         URL.revokeObjectURL(previewAudioCover.value);
-        previewAudioCover.value = tags.picture ? URL.createObjectURL(new Blob([(new Uint8Array(tags.picture.data)).buffer], {type: tags.picture.format})) : null;
+        previewAudioCover.value = tags.picture ? URL.createObjectURL(new Blob([tags.picture.data], {type: tags.picture.format})) : null;
     } catch (err) {
-        $toast.error(t('toastFailedLoadAudioMetadata', [err.info || err]));
+        $toast.error(t('toastFailedLoadAudioMetadata', [err]));
         previewAudioTitle.value = '';
         previewAudioArtist.value = '';
         previewAudioAlbum.value = '';

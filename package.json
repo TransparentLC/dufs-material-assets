@@ -12,9 +12,11 @@
   },
   "dependencies": {
     "@mdi/js": "^7.4.47",
+    "@tokenizer/range": "^1.0.3",
     "is-local-address": "^2.4.5",
     "marked": "^18.4.4",
     "marked-highlight": "^2.2.4",
+    "music-metadata": "^13.11.0",
     "petite-vue-i18n": "^11.6.0",
     "prismjs": "^1.30.0",
     "quick-lru": "^8.0.0",

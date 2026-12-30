@@ -1251,7 +1251,6 @@ import { marked } from 'marked';
 import prism from 'prismjs';
 import { useI18n } from 'petite-vue-i18n';
 import QuickLRU from 'quick-lru';
-import subsrt from 'subsrt';
 import prismLazyload from '../prism-lazyload.js';
 import Uploader from '../uploader.js';
 import NotDefFont from '../assets/AND-Regular.woff2?inline';
@@ -2016,7 +2015,13 @@ const updateVideoSubtitles = async e => {
                 }
                 return a;
             }, [])
-            .map(async (/** @type {{ fullpath: string, label: string, format: string }} */ e) => ({
+    );
+    previewVideoSubtitles.value.forEach(e => URL.revokeObjectURL(e));
+    previewVideoSubtitles.value.length = 0;
+    if (subtitleFiles.length) {
+        const subsrt = await import('subsrt').then(e => e.default);
+        previewVideoSubtitles.value.push(...await Promise.all(
+            subtitleFiles.map(async (/** @type {{ fullpath: string, label: string, format: string }} */ e) => ({
                 fullpath: (e.format === 'vtt'
                     ? e.fullpath
                     : URL.createObjectURL(new Blob(
@@ -2030,9 +2035,8 @@ const updateVideoSubtitles = async e => {
                 label: e.label,
                 format: e.format,
             }))
-    );
-    previewVideoSubtitles.value.length = 0;
-    previewVideoSubtitles.value.push(...subtitleFiles);
+        ));
+    }
 };
 watch(previewDialog, () => {
     if (!previewDialog.value) {

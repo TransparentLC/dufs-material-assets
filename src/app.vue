@@ -81,7 +81,8 @@ Object.assign(footerRenderer, {
         return Renderer.prototype.link.apply(this, [token]).replace(/^<a/, '<a target="_blank" rel="noopener noreferrer" style="color:unset"');
     },
 });
-const footer = marked.parse(`${window.__DUFS_MATERIAL_CONFIG__?.footer || ''}\n\nPowered by [dufs](https://github.com/sigoden/dufs) v${dufsVersion} & [dufs-material-assets](https://github.com/TransparentLC/dufs-material-assets)`, { renderer: footerRenderer });
+const footer = ref('');
+marked.parse(`${window.__DUFS_MATERIAL_CONFIG__?.footer || ''}\n\nPowered by [dufs](https://github.com/sigoden/dufs) v${dufsVersion} & [dufs-material-assets](https://github.com/TransparentLC/dufs-material-assets)`, { renderer: footerRenderer }).then(r => footer.value = r);
 
 const theme = useTheme();
 theme.change(isDark.value ? 'dark' : 'light');

@@ -1252,6 +1252,7 @@ import prism from 'prismjs';
 import { useI18n } from 'petite-vue-i18n';
 import QuickLRU from 'quick-lru';
 import subsrt from 'subsrt';
+import prismLazyload from '../prism-lazyload.js';
 import Uploader from '../uploader.js';
 import NotDefFont from '../assets/AND-Regular.woff2?inline';
 import {
@@ -1556,7 +1557,7 @@ const updateReadme = async () => {
     readmeSkeleton.value = false;
     clearTimeout(st);
     if (readmeItem.value.ext === 'md') {
-        readmeContent.value = marked.parse(r);
+        readmeContent.value = await marked.parse(r);
         readmeRichMode.value = true;
     } else {
         readmeContent.value = r
@@ -1580,7 +1581,7 @@ const updatePreviewContent = async () => {
     previewSkeleton.value = false;
     clearTimeout(st);
     if (previewItem.value.ext === 'md') {
-        previewContent.value = marked.parse(r);
+        previewContent.value = await marked.parse(r);
     } else {
         const lineLengths = r.split('\n').map(e => e.trim().length);
         const skipHighlight = (
@@ -1588,9 +1589,17 @@ const updatePreviewContent = async () => {
             (codeHighlightMaxLineLength && Math.max.apply(null, lineLengths) > codeHighlightMaxLineLength)
         );
         const lang = skipHighlight ? 'plain' : codeLanguageTable[previewItem.value.ext];
-        if (lang && prism.languages[lang]) {
+        const highlight = () => {
             previewContent.value = `<pre class="line-numbers language-${lang} w-100" style="background:none"><code class="language-${lang}">${prism.highlight(r, prism.languages[lang], lang)}</code></pre>`;
             nextTick(() => prism.highlightAll());
+        };
+        if (lang) {
+            if (prism.languages[lang]) {
+                highlight();
+            } else {
+                previewContent.value = `<pre style="white-space:pre-wrap;word-break:keep-all"><code>${r}</code></pre>`;
+                nextTick(() => prismLazyload(lang).then(r => r && highlight()));
+            }
         } else {
             previewContent.value = r;
         }

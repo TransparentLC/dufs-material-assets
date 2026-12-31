@@ -1,7 +1,24 @@
 import { parseContentRange, tokenizer } from '@tokenizer/range';
-import { parseFromTokenizer, selectCover } from 'music-metadata';
+import { selectCover } from 'music-metadata';
+import {
+    createParser,
+    flacParserLoader,
+    matroskaParserLoader,
+    mp4ParserLoader,
+    mpegParserLoader,
+    oggParserLoader,
+} from 'music-metadata/parsers';
 
 const CHUNK_SIZE = 65536;
+
+// 只包含 previewableAudioExts 中的格式所需的解析器
+const { parseFromTokenizer } = createParser([
+    flacParserLoader,
+    matroskaParserLoader,
+    mp4ParserLoader,
+    mpegParserLoader,
+    oggParserLoader,
+]);
 
 /**
  * 通过 Range 请求按需读取音频文件的标签，只下载解析所需的部分

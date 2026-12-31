@@ -1,5 +1,4 @@
 allowBuilds:
   esbuild: true
 patchedDependencies:
-  music-metadata: patches/music-metadata.patch
   subsrt: patches/subsrt.patch

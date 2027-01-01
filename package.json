@@ -16,7 +16,7 @@
     "is-local-address": "^2.4.5",
     "marked": "^18.4.5",
     "marked-highlight": "^2.2.4",
-    "music-metadata": "^13.11.0",
+    "music-metadata": "^13.12.0",
     "petite-vue-i18n": "^11.7.3",
     "prismjs": "^1.30.0",
     "quick-lru": "^8.0.0",
